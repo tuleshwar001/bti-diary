@@ -1,0 +1,6 @@
+{
+  "name": "BTI Diary",
+  "description": "A vibrant college community app for students and teachers featuring notices, gallery, study notes, question papers, profiles with multi-admin badges, and real-time chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
