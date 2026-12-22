@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public campus profile for students and teachers (no PII/email).",
+      "type": "object",
+      "properties": {
+        "campusId": { "type": "string", "enum": ["BTI"] },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["STUDENT", "TEACHER"] },
+        "department": { "type": "string" },
+        "batch": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["campusId", "userId", "displayName", "role", "department", "batch", "bio", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only and admin-only private user account metadata containing email.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative multi-admin registry document granting ADMIN badge and moderation privileges.",
+      "type": "object",
+      "properties": {
+        "campusId": { "type": "string", "enum": ["BTI"] },
+        "userId": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "grantedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["campusId", "userId", "grantedBy", "grantedByName", "createdAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "College announcements, events, exams, and urgent notices with pinning for teachers and admins.",
+      "type": "object",
+      "properties": {
+        "campusId": { "type": "string", "enum": ["BTI"] },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["STUDENT", "TEACHER"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["ANNOUNCEMENT", "EVENT", "EXAM", "URGENT"] },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["campusId", "authorId", "authorName", "authorRole", "title", "body", "category", "pinned", "createdAt", "updatedAt"]
+    },
+    "GalleryPost": {
+      "title": "GalleryPost",
+      "description": "College photo-sharing wall post with compressed image data and reactions.",
+      "type": "object",
+      "properties": {
+        "campusId": { "type": "string", "enum": ["BTI"] },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["STUDENT", "TEACHER"] },
+        "caption": { "type": "string" },
+        "tag": { "type": "string", "enum": ["CAMPUS", "EVENTS", "SPORTS", "LABS", "MEMORIES"] },
+        "imageData": { "type": "string" },
+        "likedBy": { "type": "array" },
+        "fireBy": { "type": "array" },
+        "clapBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["campusId", "authorId", "authorName", "authorRole", "caption", "tag", "imageData", "likedBy", "fireBy", "clapBy", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Categorized study materials and PDFs shared by teachers and students.",
+      "type": "object",
+      "properties": {
+        "campusId": { "type": "string", "enum": ["BTI"] },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["STUDENT", "TEACHER"] },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "semester": { "type": "string" },
+        "description": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileMimeType": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "fileUrl": { "type": "string" },
+        "fileDataBase64": { "type": "string" },
+        "downloadCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["campusId", "authorId", "authorName", "authorRole", "title", "subject", "semester", "description", "fileName", "fileMimeType", "fileSizeBytes", "downloadCount", "createdAt", "updatedAt"]
+    },
+    "QuestionPaper": {
+      "title": "QuestionPaper",
+      "description": "Previous year exam question paper archive.",
+      "type": "object",
+      "properties": {
+        "campusId": { "type": "string", "enum": ["BTI"] },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["STUDENT", "TEACHER"] },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "semester": { "type": "string" },
+        "year": { "type": "string" },
+        "examType": { "type": "string", "enum": ["MID_SEM", "END_SEM", "QUIZ", "SUPPLEMENTARY"] },
+        "fileName": { "type": "string" },
+        "fileMimeType": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "fileUrl": { "type": "string" },
+        "fileDataBase64": { "type": "string" },
+        "downloadCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["campusId", "authorId", "authorName", "authorRole", "title", "subject", "semester", "year", "examType", "fileName", "fileMimeType", "fileSizeBytes", "downloadCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time group chat message in the BTI Diary community room.",
+      "type": "object",
+      "properties": {
+        "campusId": { "type": "string", "enum": ["BTI"] },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["STUDENT", "TEACHER"] },
+        "text": { "type": "string" },
+        "heartBy": { "type": "array" },
+        "thumbsBy": { "type": "array" },
+        "laughBy": { "type": "array" },
+        "sparkBy": { "type": "array" },
+        "replyToId": { "type": "string" },
+        "replyToSender": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["campusId", "senderId", "senderName", "senderRole", "text", "heartBy", "thumbsBy", "laughBy", "sparkBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public campus member profiles scoped by campusId."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII records (email) restricted to owner and admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Multi-admin registry controlling ADMIN badges and moderation."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Campus news, events, and pinned urgent notices."
+    },
+    "/gallery_posts/{postId}": {
+      "schema": { "$ref": "#/entities/GalleryPost" },
+      "description": "Campus photo-sharing gallery wall."
+    },
+    "/study_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Categorized study notes and PDFs repository."
+    },
+    "/question_papers/{paperId}": {
+      "schema": { "$ref": "#/entities/QuestionPaper" },
+      "description": "Previous year question paper archive."
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time community group chat room."
+    }
+  }
+}
